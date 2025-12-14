@@ -31,7 +31,7 @@ TELEGRAM_CHANNEL_URL = os.getenv("TELEGRAM_CHANNEL_URL")
 POTATO_URL = os.getenv("POTATO_URL")
 
 # Chemin de l'image (à ajouter dans le dossier)
-IMAGE_PATH = os.getenv("IMAGE_PATH", "reina_logo.png")
+IMAGE_PATH = os.getenv("IMAGE_PATH", "full_logo.png")
 
 # Fichier pour stocker les utilisateurs
 USERS_FILE = os.getenv("USERS_FILE", "users.json")
@@ -85,15 +85,15 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     reply_markup = InlineKeyboardMarkup(keyboard)
     
     # Message de bienvenue (HTML pour éviter les problèmes de parsing)
-    welcome_message = f"""🌾 Salut {user_name} ! Bienvenue sur Reina Farm !
+    welcome_message = f"""🚀 Salut {user_name} ! Bienvenue sur FULL OPTION IDF !
 
-⚜️ Explorez notre collection premium et rejoignez notre communauté exclusive.
+✨ Découvrez nos offres exclusives et accédez à nos services premium.
 
-🎯 Accédez à notre Mini App, découvrez notre canal Telegram et restez connecté avec nous.
+🎯 Explorez notre Mini App, rejoignez notre communauté Telegram et restez informé de nos nouveautés.
 
-💬 Une question ? Notre équipe est là pour vous aider via le bouton Contact !
+💬 Besoin d'aide ? Notre support est disponible via le bouton Contact !
 
-🌟 Bienvenue dans l'univers Reina Farm !"""
+🔥 Bienvenue dans l'expérience FULL OPTION IDF !"""
     
     # Envoi de l'image si elle existe, sinon juste le message
     try:
@@ -114,15 +114,15 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     except Exception as e:
         logger.error(f"Erreur lors de l'envoi de l'image: {e}")
         # En cas d'erreur, envoyer sans formatage
-        welcome_message_plain = f"""🌾 Salut {user_name} ! Bienvenue sur Reina Farm !
+        welcome_message_plain = f"""🚀 Salut {user_name} ! Bienvenue sur FULL OPTION IDF !
 
-⚜️ Explorez notre collection premium et rejoignez notre communauté exclusive.
+✨ Découvrez nos offres exclusives et accédez à nos services premium.
 
-🎯 Accédez à notre Mini App, découvrez notre canal Telegram et restez connecté avec nous.
+🎯 Explorez notre Mini App, rejoignez notre communauté Telegram et restez informé de nos nouveautés.
 
-💬 Une question ? Notre équipe est là pour vous aider via le bouton Contact !
+💬 Besoin d'aide ? Notre support est disponible via le bouton Contact !
 
-🌟 Bienvenue dans l'univers Reina Farm !"""
+🔥 Bienvenue dans l'expérience FULL OPTION IDF !"""
         await update.message.reply_text(
             welcome_message_plain,
             reply_markup=reply_markup

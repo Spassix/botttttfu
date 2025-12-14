@@ -6,7 +6,7 @@ users.json
 
 # Images
 *.png
-!reina_logo.png
+!full_logo.png
 *.jpg
 *.jpeg
 *.gif
